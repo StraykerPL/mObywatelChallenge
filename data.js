@@ -5,6 +5,7 @@ const voteKey = ({ term, sitting, votingNumber }) => `${term}/${sitting}/${votin
 const voteSubject = ({ topic, description, title }) => topic?.trim() || description?.trim() || title?.trim() || "Głosowanie bez tytułu";
 const isStandardVote = (vote) => vote.kind === "ELECTRONIC";
 const districtByNumber = new Map(snapshot.districts.map((district) => [district.number, district]));
+const clubByMemberId = new Map(snapshot.roster.map(({ id, club }) => [id, club]));
 const { retrievedAt } = snapshot;
 const cache = new Map();
 
@@ -171,7 +172,9 @@ function localBreakdown(vote, district, { votes, roster, published }) {
       continue;
     }
     if (eligible) {
-      members.push({ name: mp.firstLastName, sortName: mp.lastFirstName, status });
+      // Saved sessions from older snapshots can lack the roster's club field.
+      const club = mp.club ?? clubByMemberId.get(mp.id);
+      members.push({ name: mp.firstLastName, sortName: mp.lastFirstName, club, status });
       confirmedCounts[status]++;
     }
   }

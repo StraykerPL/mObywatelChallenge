@@ -296,8 +296,10 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .absent, .unknown { --tone: #2a3443; --tone-ink: #cfdaeb; }
 .summary-line { padding-top: 4px; }
 div.summary-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
-.members { margin-top: 12px; }
+.member-list-note { margin-top: 12px; }
+.members { margin-top: 6px; }
 .members li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 8px; padding: 9px 0; border-top: 1px solid var(--line); }
+.members small { display: block; margin-top: 2px; color: var(--muted); font-size: .875rem; }
 .members li span:last-child { font-size: .875rem; padding: 3px 8px; border-radius: 6px; background: var(--tone); color: var(--tone-ink); }
 .notice { margin-block: 10px; padding: 10px 12px; border-radius: 10px; background: #3a2d17; color: #ffdd96; }
 .notice .records-date { color: inherit; }

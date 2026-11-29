@@ -186,9 +186,14 @@ function localView(vote) {
         <p>Zapisane statusy: <strong>${breakdown.recorded}${breakdown.eligible !== null ? ` z ${breakdown.eligible}` : ""}</strong></p>
         ${breakdown.partial ? '<span class="tag warning">Dane częściowe</span>' : ""}
       </div>
-      ${breakdown.members.length ? `<ul class="list members">
-        ${breakdown.members.map(({ name, status }) => `<li><span>${escapeHtml(name)}</span><span class="${status}">${labels[status]}</span></li>`).join("")}
-      </ul>` : '<p class="lede">Brak potwierdzonych wpisów posłów z tego okręgu.</p>'}
+      ${breakdown.members.length ? `
+        <p class="muted member-list-note">Kluby i koła według wykazu posłów w migawce danych.</p>
+        <ul class="list members">
+          ${breakdown.members.map(({ name, club, status }) => `<li>
+            <div>${escapeHtml(name)}<small>${escapeHtml(club === "niez." ? "Poza klubem i kołem" : club ?? "Brak danych o przynależności")}</small></div>
+            <span class="${status}">${labels[status]}</span>
+          </li>`).join("")}
+        </ul>` : '<p class="lede">Brak potwierdzonych wpisów posłów z tego okręgu.</p>'}
     ` : ""}
   </section>`;
 }
