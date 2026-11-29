@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101319">
+  <title>mObywatel</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./snapshot.js" defer></script>
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#dokumenty">
+        <span class="flag" aria-hidden="true"></span>
+        mObywatel
+      </a>
+    </header>
+
+    <main id="main" tabindex="-1"></main>
+
+    <nav class="tab-bar" aria-label="Nawigacja główna">
+      <a href="#dokumenty" id="nav-documents"><span class="icon icon-document" aria-hidden="true"></span>Dokumenty</a>
+      <a href="#uslugi" id="nav-services"><span class="icon icon-services" aria-hidden="true"></span>Usługi</a>
+      <button type="button" id="open-settings" aria-haspopup="dialog"><span class="icon icon-more" aria-hidden="true"></span>Więcej</button>
+    </nav>
+  </div>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-header">
+      <h2 id="settings-title">Ustawienia demonstracji</h2>
+      <form method="dialog">
+        <button class="icon-button" aria-label="Zamknij ustawienia">×</button>
+      </form>
+    </div>
+    <div class="demo">
+      <div>
+        <label for="profile">Profil testowy</label>
+        <select id="profile">
+          <option value="13">Okręg 13 · Kraków</option>
+          <option value="19">Okręg 19 · Warszawa</option>
+          <option value="none">Bez przypisanego okręgu</option>
+        </select>
+      </div>
+      <div>
+        <label for="scenario">Dostępność danych</label>
+        <select id="scenario">
+          <option value="normal">Dane dostępne</option>
+          <option value="partial">Niepełne dane posłów</option>
+          <option value="local">Awaria danych posłów</option>
+          <option value="detail">Awaria szczegółów głosowania</option>
+          <option value="catalog">Awaria listy głosowań</option>
+        </select>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="district-dialog" aria-labelledby="district-title">
+    <div class="dialog-header">
+      <h2 id="district-title">Wybierz okręg Sejmu</h2>
+      <form method="dialog">
+        <button class="icon-button" aria-label="Zamknij wybór okręgu">×</button>
+      </form>
+    </div>
+    <form id="district-form" class="district-form">
+      <label for="district-number">Okręg według numeru</label>
+      <div class="district-controls">
+        <select id="district-number" required></select>
+        <button class="button primary" type="submit">Wybierz</button>
+      </div>
+    </form>
+    <div class="municipality-picker">
+      <label for="municipality">Wyszukaj gminę</label>
+      <input id="municipality" type="search" placeholder="Np. Kraków, Warszawa, Zielonki" autocomplete="off" aria-controls="municipality-results">
+      <div id="municipality-results" aria-live="polite"></div>
+    </div>
+  </dialog>
+</body>
+</html>
